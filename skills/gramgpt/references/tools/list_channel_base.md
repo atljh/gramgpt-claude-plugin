@@ -8,7 +8,7 @@ Read your channel base: channels and groups with folders, liveness and filters, 
 |---|---|---|---|
 | `folder` | string |  | all (default) \| none (unsorted) \| folder id. |
 | `type` | `channel` \| `group` |  |  |
-| `status` | `live` \| `weak` \| `dead` \| `none` |  | Liveness by last post; none — not checked yet. |
+| `status` | `live` \| `weak` \| `dead` \| `stale` \| `none` |  | Liveness by last post; stale — last check older than a week, may be alive; none — not checked yet. |
 | `q` | string |  | Search in title, @username, invite link. |
 | `lang` | string |  | Detected language code, e.g. ru. |
 | `category` | string |  |  |

@@ -13,7 +13,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Knobs: min_participants, require_comments, max_inactive_days, exclude_boards (drop chats that look like ad boards), inter_delay_min / inter_delay_max.
+Module config. Knobs: min_participants, require_comments, max_inactive_days, exclude_boards (drop chats that look like ad boards), exclude_hidden_members (drop groups whose member list is hidden — the users parser cannot collect them), inter_delay_min / inter_delay_max.
 
 | field | type | | notes |
 |---|---|---|---|

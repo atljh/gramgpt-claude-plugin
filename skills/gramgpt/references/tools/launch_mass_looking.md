@@ -13,7 +13,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Knobs: peers, delay_min / delay_max, max_stories_per_peer, max_total_views, like_enabled, like_probability, accountProtectionEnabled / accountProtectionLevel.
+Module config. Knobs: peers, use_own_groups (true = each account views members of groups it is already in; peers may be empty), delay_min / delay_max, max_stories_per_peer, max_total_views, like_enabled, like_probability, accountProtectionEnabled / accountProtectionLevel.
 
 | field | type | | notes |
 |---|---|---|---|

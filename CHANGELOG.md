@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 — 2026-11-30
+
+- Tool reference refreshed from the live API schema.
+
 ## 1.4.1 — 2026-11-23
 
 - Tool reference refreshed from the live API schema.
