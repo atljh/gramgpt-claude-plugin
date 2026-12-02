@@ -145,6 +145,7 @@ an app started from the Dock doesn't see shell variables.
 - **Asks before anything irreversible** — deleting, cancelling, buying, or sending in your name.
 - **Your key stays yours** — asked once at install, kept in secure storage, sent only to `gramgpt.io`.
 - **Account-friendly defaults** — prefers warmed accounts, checks GGR before heavy tasks, keeps module defaults.
+- **Guides from GramGPT's server** — before launching a module Claude pulls GramGPT's own guide for it (`get_module_guide`): accounts, settings, known problems, what gets accounts frozen. Always current, for active subscribers.
 
 The GramGPT MCP server also sends these rules on connect, so any MCP client follows them.
 

@@ -66,10 +66,66 @@ Until MCP is connected, every tool still works over REST (see the top of this fi
    Don't repeat a failing call more than once.
 7. **Account safety.** Telegram freezes accounts pushed too hard: prefer warmed
    accounts, run `check_account_ggr` and `get_account_activity` before heavy tasks,
-   keep module defaults unless the user changes them.
-8. **Ask the help center, don't guess.** Before setting up a module the user hasn't
-   run with you, or when they ask how something works, call `search_help` (query in
-   Russian — the articles are Russian) and follow what it says.
+   keep module defaults unless the user changes them. Before broadcasts, cold DMs or
+   mass joins, for a new batch, and when accounts died or got blocked, read the topic
+   guide for that situation (table "Topic guides" below).
+8. **Read the guide, don't guess.** Before the first launch of a module in a session
+   call `get_module_guide` for it (see below) and follow it. For anything it doesn't
+   cover, or when the user asks how something works, call `search_help` (query in
+   Russian — the articles are Russian).
+
+## Module guides (from the server)
+
+How to run each module *well* — which accounts to give it, recommended settings and why,
+every `config` key, how to read the result, known problems and fixes, what gets accounts
+frozen — is not in this repository. GramGPT serves it from its own server, kept current
+with its measurements across all customers' accounts:
+
+```
+get_module_guide {"module": "<guide>"}     # no arguments → the list of guides
+```
+
+**Call it before the first launch of a module in a session and follow what it says** —
+it outranks your own assumptions and the defaults on the tool page. The response has
+`guide` and `config_keys` (markdown). It needs an active GramGPT subscription or a
+purchased module; on `no_subscription` tell the user, then work from the tool pages and
+`search_help`.
+
+| Module | Guide (`module`) | Tools |
+|---|---|---|
+| Warming (Прогрев) | `warming` | `launch_warming` |
+| NeuroCommenting (Нейрокомментинг) | `neuro-commenting` | `launch_neuro_commenting` |
+| NeuroChatting (Нейрочаттинг) | `neuro-chatting` | `launch_neuro_chatting` |
+| NeuroDialogs (НейроДиалоги) | `neuro-dialogs` | `launch_neuro_dialogs`, `set_dialog_ai` |
+| NeuroShilling (Нейрошиллинг) | `neuro-shilling` | `launch_neuro_shilling_preflight`, `launch_neuro_shilling` |
+| MassReact (Массреакции) | `mass-react` | `launch_mass_react` |
+| MassLooking (Масслукинг) | `mass-looking` | `launch_mass_looking` |
+| Story Mentions (Масстегинг) | `story-mentions` | `launch_story_mentions` |
+| Inviter (Инвайтер) | `inviter` | `launch_inviter_preflight`, `launch_inviter` |
+| DM broadcast (Рассылка в ЛС) | `dm-broadcast` | `launch_spam_pm` |
+| Group broadcast (Рассылка по группам) | `group-broadcast` | `launch_group_spammer` |
+| Parsers & checkers (Парсеры и чекеры) | `parsers` | `launch_parsing`, `launch_check_*` |
+| Bulk join, contacts (Массовое вступление) | `bulk-join` | `launch_bulk_join`, `launch_add_contacts` |
+| Bulk account actions (Массовые действия) | `account-ops` | `launch_account_op`, import / delete / restore |
+
+
+Topic guides — the same tool, read them when the situation comes up:
+
+| Situation | Guide (`module`) |
+|---|---|
+| before broadcasts, cold DMs, mass joins; why accounts die | `account-safety` |
+| the user is buying or uploading a batch of accounts | `buying-accounts` |
+| accounts uploaded in the last days — what to run and when | `first-days` |
+| an account is frozen / logged out / dead — what the status means | `account-statuses` |
+| spam block: kinds, checks, appeals, what still works | `spamblock` |
+| proxies: attach, check, shop, connection errors | `proxies` |
+| reading `check_account_ggr` and account statistics | `ggr-score` |
+| «ИИ Защита аккаунта»: what it does, which keys | `ai-protection` |
+| a task failed, stalled or returned nothing; any `error_code` | `task-errors` |
+| buying or selling accounts on the marketplace | `marketplace` |
+
+The list on the server grows — call `get_module_guide` with no arguments to see all
+guides with their titles.
 
 ## Reference files
 
@@ -78,8 +134,8 @@ Until MCP is connected, every tool still works over REST (see the top of this fi
   before the first call of a tool in a session** instead of guessing config keys.
 - `references/recipes.md` — tested chains: account health check, warming, find →
   filter → comment, inbox triage, buying accounts, following a long task.
-- How to run a module *well* (settings, limits, what to avoid) is not in these files —
-  it's in the help center: `search_help`.
+- How to run a module *well* (settings, limits, what to avoid) is in the module
+  guides above (`get_module_guide`); anything they don't cover — `search_help`.
 
 Shortcuts the user can type in Claude Code (plugin only): `/gramgpt:status`, `/gramgpt:launch <what>`,
 `/gramgpt:task <task_id>`.
@@ -88,7 +144,8 @@ Shortcuts the user can type in Claude Code (plugin only): `/gramgpt:status`, `/g
 
 | User wants | Tool |
 |---|---|
-| how a module works, which settings to pick, an error or limit | `search_help` |
+| how to run a module well: accounts, settings, config keys, problems | `get_module_guide` |
+| how something else works, an error or limit | `search_help` |
 | balance, subscription | `check_balance` |
 | accounts, their state | `list_accounts`, `get_account_detail`, `pick_healthy_accounts` |
 | account risk score | `check_account_ggr` |

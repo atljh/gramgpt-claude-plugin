@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 — 2026-12-02
+
+- Module guides come from GramGPT's server: new tool `get_module_guide` returns, for each
+  module, which accounts to give it, recommended settings and why, every `config` key,
+  how to read the result, known problems and fixes — plus `account-safety`: what
+  actually loses accounts, from GramGPT's own measurements. The guides are updated on
+  the server, so there is nothing to reinstall. Needs an active subscription or a
+  purchased module.
+- Topic guides from the same tool: buying and uploading a batch, the first days of an
+  account, account statuses, spam blocks, proxies, the GGR score, AI protection, task
+  errors, the marketplace.
+- Rule 8 and `/gramgpt:launch`: read the module's guide before its first launch and
+  follow it. Rule 7: read `account-safety` before broadcasts, cold DMs and mass joins.
+
 ## 1.4.2 — 2026-11-30
 
 - Tool reference refreshed from the live API schema.
