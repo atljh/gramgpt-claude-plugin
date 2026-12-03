@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/atljh/gramgpt-claude-plugin/actions/workflows/validate.yml"><img src="https://github.com/atljh/gramgpt-claude-plugin/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
-  <a href="https://github.com/atljh/gramgpt-claude-plugin/releases"><img src="https://img.shields.io/github/v/release/atljh/gramgpt-claude-plugin?color=0088cc&label=version" alt="version"></a>
+  <a href="https://github.com/gramgpt/gramgpt-claude-plugin/actions/workflows/validate.yml"><img src="https://github.com/gramgpt/gramgpt-claude-plugin/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
+  <a href="https://github.com/gramgpt/gramgpt-claude-plugin/releases"><img src="https://img.shields.io/github/v/release/gramgpt/gramgpt-claude-plugin?color=0088cc&label=version" alt="version"></a>
   <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude_Code-plugin-0088cc?logo=anthropic&logoColor=white" alt="Claude Code plugin"></a>
   <a href="https://gramgpt.io/api/v1/docs/"><img src="https://img.shields.io/badge/MCP-gramgpt.io%2Fmcp-0088cc" alt="MCP"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/atljh/gramgpt-claude-plugin?color=555" alt="license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/gramgpt/gramgpt-claude-plugin?color=555" alt="license"></a>
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ You need a GramGPT API key: **gramgpt.io → Settings → API keys**.
 **Option A — terminal, one line**
 
 ```bash
-claude plugin install gramgpt --marketplace atljh/gramgpt-claude-plugin
+claude plugin install gramgpt --marketplace gramgpt/gramgpt-claude-plugin
 ```
 
 Then open Claude Code and run `/plugin configure gramgpt@gramgpt` — paste the key there.
@@ -48,7 +48,7 @@ Then open Claude Code and run `/plugin configure gramgpt@gramgpt` — paste the 
 **Option B — inside Claude Code, two commands one after another**
 
 ```text
-/plugin marketplace add atljh/gramgpt-claude-plugin
+/plugin marketplace add gramgpt/gramgpt-claude-plugin
 ```
 
 ```text
@@ -56,7 +56,7 @@ Then open Claude Code and run `/plugin configure gramgpt@gramgpt` — paste the 
 ```
 
 The second command asks for the key. If you go through the `/plugin` menu instead,
-paste **only** `atljh/gramgpt-claude-plugin` into the *Add Marketplace* field.
+paste **only** `gramgpt/gramgpt-claude-plugin` into the *Add Marketplace* field.
 
 Restart Claude Code — the `gramgpt` tools show up in every project. The key is kept in
 Claude Code's secure storage, never in a file.
@@ -81,14 +81,14 @@ The same skill works in OpenAI Codex (CLI, IDE extension, app). Two steps.
 **1. The skill.** In Codex, type:
 
 ```text
-$skill-installer install https://github.com/atljh/gramgpt-claude-plugin/tree/main/skills/gramgpt
+$skill-installer install https://github.com/gramgpt/gramgpt-claude-plugin/tree/main/skills/gramgpt
 ```
 
 <details>
 <summary>Or by hand</summary>
 
 ```bash
-git clone --depth 1 https://github.com/atljh/gramgpt-claude-plugin /tmp/gramgpt-skill
+git clone --depth 1 https://github.com/gramgpt/gramgpt-claude-plugin /tmp/gramgpt-skill
 mkdir -p ~/.agents/skills && cp -R /tmp/gramgpt-skill/skills/gramgpt ~/.agents/skills/
 ```
 </details>
@@ -209,7 +209,7 @@ Configs for every client are in the [API docs](https://gramgpt.io/api/v1/docs/) 
 **Вариант А — в терминале одной строкой:**
 
 ```bash
-claude plugin install gramgpt --marketplace atljh/gramgpt-claude-plugin
+claude plugin install gramgpt --marketplace gramgpt/gramgpt-claude-plugin
 ```
 
 Потом в Claude Code: `/plugin configure gramgpt@gramgpt` — вставьте ключ.
@@ -217,7 +217,7 @@ claude plugin install gramgpt --marketplace atljh/gramgpt-claude-plugin
 **Вариант Б — в Claude Code, две команды по очереди:**
 
 ```text
-/plugin marketplace add atljh/gramgpt-claude-plugin
+/plugin marketplace add gramgpt/gramgpt-claude-plugin
 ```
 
 ```text
@@ -225,14 +225,14 @@ claude plugin install gramgpt --marketplace atljh/gramgpt-claude-plugin
 ```
 
 Вторая спросит ключ. Через меню `/plugin` в поле *Add Marketplace* вставляйте **только**
-`atljh/gramgpt-claude-plugin`. Перезапустите Claude Code. Ключ хранится в защищённом
+`gramgpt/gramgpt-claude-plugin`. Перезапустите Claude Code. Ключ хранится в защищённом
 хранилище. Перед каждым запуском Claude делает dry-run и спрашивает подтверждение, перед
 удалением, покупкой или отправкой от вашего имени тоже.
 
 **Codex.** Тот же скилл работает в OpenAI Codex. В Codex напишите:
 
 ```text
-$skill-installer install https://github.com/atljh/gramgpt-claude-plugin/tree/main/skills/gramgpt
+$skill-installer install https://github.com/gramgpt/gramgpt-claude-plugin/tree/main/skills/gramgpt
 ```
 
 и добавьте в `~/.codex/config.toml` свой ключ:

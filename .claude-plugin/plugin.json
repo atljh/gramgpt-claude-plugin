@@ -7,7 +7,7 @@
     "url": "https://gramgpt.io"
   },
   "homepage": "https://gramgpt.io/api/v1/docs/",
-  "repository": "https://github.com/atljh/gramgpt-claude-plugin",
+  "repository": "https://github.com/gramgpt/gramgpt-claude-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://gramgpt.io/privacy",
   "icon": "./.claude-plugin/icon.png",
