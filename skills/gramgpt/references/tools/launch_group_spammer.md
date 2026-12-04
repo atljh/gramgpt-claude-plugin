@@ -15,7 +15,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Same shape as the DM broadcaster: `chain` of message items plus targets (or `folder_links` to pull chats from a folder). Also honours accountProtectionEnabled / accountProtectionLevel and the schedule keys (start_at, stop_at, active hours, days_of_week).
+Module config. Same shape as the DM broadcaster: `chain` of message items plus targets (or `folder_links` to pull chats from a folder). An inline_bot item works here only via a third-party inline bot: it needs bot_username (e.g. PostBot) and post_id = that bot's inline query; panel Inline posts (UUID) are DM-only. Also honours accountProtectionEnabled / accountProtectionLevel and the schedule keys (start_at, stop_at, active hours, days_of_week).
 
 | field | type | | notes |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Module config. Same shape as the DM broadcaster: `chain` of message items plus t
 | `min_delay_seconds` | integer |  | Min pause between targets, seconds (default 30). |
 | `max_delay_seconds` | integer |  | Max pause between targets, seconds (default 90). |
 | `unwarmed_pace_factor` | number |  | Auto-throttle for accounts younger than 14 days: the pause between targets is multiplied by this (default 2.0). Pass 1 to disable it and keep the delays exactly as given. |
-| `start_at` | string |  | ISO-8601: the task waits until then before the first send. |
+| `start_at` | string |  | ISO-8601: the task waits in status `waiting` until then (holds no threads or accounts; limits are checked at start). |
 | `stop_at` | string |  | ISO-8601: no new targets after it; the task ends. |
 | `active_hours_start` | integer |  | Working window start hour 0-23 (with active_hours_end). |
 | `active_hours_end` | integer |  | Working window end hour 1-24, exclusive; 22→6 = overnight. |

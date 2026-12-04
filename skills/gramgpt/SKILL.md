@@ -150,6 +150,7 @@ Shortcuts the user can type in Claude Code (plugin only): `/gramgpt:status`, `/g
 | accounts, their state | `list_accounts`, `get_account_detail`, `pick_healthy_accounts` |
 | account risk score | `check_account_ggr` |
 | what an account did, its errors, PeerFlood, spamblocks | `get_account_activity` |
+| channels and groups an account is in now | `list_account_subscriptions` |
 | re-check sessions, spamblock, reauth, new profiles | `launch_account_op` |
 | warm accounts up | `launch_warming` |
 | join channels / chats | `launch_bulk_join` |
@@ -159,7 +160,7 @@ Shortcuts the user can type in Claude Code (plugin only): `/gramgpt:status`, `/g
 | which numbers have Telegram | `launch_check_numbers` |
 | who has a story now | `launch_check_stories` |
 | saved channel base | `list_channel_base` |
-| AI comments in channels | `launch_neuro_commenting` |
+| AI comments in channels | `launch_neuro_commenting`; skip channels: `add_channels_to_blacklist` |
 | AI chatting in chats | `launch_neuro_chatting` |
 | AI replies in the accounts' DMs | `launch_neuro_dialogs`, `set_dialog_ai` |
 | promo dialogue in chats | `launch_neuro_shilling_preflight` → `launch_neuro_shilling` |

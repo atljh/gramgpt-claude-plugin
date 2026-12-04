@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 — 2026-12-04
+
+- New tools in the skill: `list_account_subscriptions` (what an account is subscribed to)
+  and `add_channels_to_blacklist` (NeuroCommenting blacklist); `get_module_guide` reference.
+- Tool reference refreshed from the live API schema: BulkJoin folders and stagger,
+  story-mention schedule keys, `waiting` status for deferred starts, GGR fields.
+
 ## 1.5.0 — 2026-12-02
 
 - Module guides come from GramGPT's server: new tool `get_module_guide` returns, for each

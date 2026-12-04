@@ -24,11 +24,11 @@ Optional module tuning; extra module keys are accepted.
 | `deleted_comments_percent` | integer |  | default `50`, min `1`, max `100` |
 | `deleted_comments_min_checked` | integer |  | default `5`, min `2`, max `1000` |
 | `join_max_per_proxy` | integer |  | Max simultaneous joins per proxy (default 2).; min `1`, max `10` |
-| `start_at` | string |  | ISO-8601 deferred start: the task is created now and waits until then (max 48 h ahead) before the first comment. |
+| `start_at` | string |  | ISO-8601 deferred start: the task is created now in status `waiting` (holds no threads or accounts) and starts then (max 48 h ahead); limits and busy accounts are checked at that time. |
 | `min_delay_seconds` | integer |  | Min seconds between comments per account.; default `30`, min `0` |
 | `max_delay_seconds` | integer |  | Max seconds between comments per account.; default `120`, min `0` |
 | `work_mode` | string |  | 'count' stops after N comments; 'time' runs for duration_minutes.; default `"count"` |
-| `duration_minutes` | integer |  | Run length when work_mode='time'.; default `60`, min `1` |
+| `duration_minutes` | integer |  | Run length when work_mode='time'; 0 = until stopped.; default `60`, min `0` |
 | `comment_mode` | `all` \| `random` \| `keywords` |  | 'all' comments under every new post; 'random' samples by comment_probability; 'keywords' needs a `keywords` list.; default `"all"` |
 | `comment_probability` | number |  | Share of posts to comment on. Required when comment_mode='random'.; min `0`, max `1` |
 | `post_source` | `new` \| `existing` \| `both` |  | 'new' monitors posts published after start; 'existing' comments the last existing_posts_count posts per channel, then finishes; 'both' does that catch-up, then keeps monitoring. Posts the account already commented are skipped.; default `"new"` |

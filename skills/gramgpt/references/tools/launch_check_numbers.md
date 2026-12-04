@@ -13,7 +13,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Knobs: targets, inter_delay_min / inter_delay_max, export_format.
+Module config. Knobs: targets, inter_delay_min / inter_delay_max (seconds, default 9/15), daily_limit_per_account (numbers per account per day, default 100, 0 = unlimited), max_last_seen_days (numbers last online longer ago go to `inactive`).
 
 | field | type | | notes |
 |---|---|---|---|

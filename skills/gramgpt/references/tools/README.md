@@ -1,6 +1,6 @@
 # Tool reference
 
-64 tools, generated from the live API schema by `scripts/gen_reference.py` — don't edit by hand.
+66 tools, generated from the live API schema by `scripts/gen_reference.py` — don't edit by hand.
 
 | tool | what it does |
 |---|---|
@@ -8,7 +8,7 @@
 | [`add_targets`](add_targets.md) | Add targets to a running DM/group broadcast. |
 | [`block_peer`](block_peer.md) | Block `peer` from `account_id`, or unblock with `unblock: true`. Does not touch the dialog itself. |
 | [`cancel_task`](cancel_task.md) | Cancel a ScriptTask. Idempotent. |
-| [`check_account_ggr`](check_account_ggr.md) | Run GGR ondemand check on an account. Returns risk score, tier, lifespan-median, top SHAP factors, use-case recommendation. |
+| [`check_account_ggr`](check_account_ggr.md) | Read an account's GGR rating; it is scored on demand if the account has no rating yet. Returns `score` (1-10, higher is better), `tier` (good / medium / bad), `lot_score` (7-day survival of the account's upload batch, when known), `risk_flags`, `use_cases`, `recommendation` and the lifespan median. `factors` is empty when the score comes from the batch. `available: false` with `unavailable_reason` means it cannot be scored yet. Over API/MCP needs an active subscription; no per-call charge. |
 | [`check_balance`](check_balance.md) | Read your token wallet balance and active-subscription status (with expiry). |
 | [`click_button`](click_button.md) | Press a bot's inline button by `row`/`col` from get_dialog `buttons`; returns the bot's answer. URL buttons are not pressed, their `url` is returned. |
 | [`delete_accounts`](delete_accounts.md) | Move accounts to the trash, like Delete in the panel: they leave /accounts/ and free their slots; purged after 2 days unless restored. Requires confirm: true. |
@@ -19,6 +19,7 @@
 | [`get_account_detail`](get_account_detail.md) | Get one of your Telegram accounts by id (status, spamblock, geo, proxy, timestamps). |
 | [`get_dialog`](get_dialog.md) | Read one DM conversation: up to `limit` messages newest-first, older pages via `before_id`, optional `mark_read`. Attachments carry `media_type`/`duration`/`file_name`/`mime_type`/`size`, our messages `read`, bot messages inline `buttons` (for click_button). |
 | [`get_media`](get_media.md) | Download a message attachment as a signed 10-min `url` (+ type, duration, size); voice/video notes get Telegram's `transcript` when available. |
+| [`get_module_guide`](get_module_guide.md) | GramGPT's guide for one module: what it does, which accounts to give it, recommended settings and why, known problems, what gets accounts frozen. Call with no `module` for the list. Read before the first launch of a module. Free. |
 | [`get_peer`](get_peer.md) | Profile of a user: names, username, about, premium, stories, birthday, status, personal channel, small photo as a signed `photo_url`. |
 | [`get_stories`](get_stories.md) | Active stories of a peer (id, date, type, caption). Does not mark them viewed. |
 | [`get_task_progress`](get_task_progress.md) | Read current status + result snapshot of a ScriptTask. |
@@ -45,6 +46,7 @@
 | [`launch_spam_pm`](launch_spam_pm.md) | Launch the DM broadcaster: send a message chain to a target list. Requires send_mode and chain inside config. |
 | [`launch_story_mentions`](launch_story_mentions.md) | Launch Story Mentions: post stories that tag target users, or only open empty dialogs with them. |
 | [`launch_warming`](launch_warming.md) | Launch auto-warming module: accounts read dialogs / join channels / scroll feed to simulate organic activity. |
+| [`list_account_subscriptions`](list_account_subscriptions.md) | Channels and groups the account is a member of now, as in the «Channels» tab of the account card (cached up to 30 min, fresh=true reads Telegram). |
 | [`list_accounts`](list_accounts.md) | List your Telegram accounts. Optionally filter by status. |
 | [`list_channel_base`](list_channel_base.md) | Read your channel base: channels and groups with folders, liveness and filters, to pass into launch_* tools. |
 | [`list_folders`](list_folders.md) | List the account's Telegram chat folders in their current order (id, title, kind, peer count). |

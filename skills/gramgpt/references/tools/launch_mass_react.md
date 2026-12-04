@@ -18,5 +18,5 @@ Optional module tuning; extra module keys are accepted.
 
 | field | type | | notes |
 |---|---|---|---|
-| `min_delay_seconds` | integer |  | Min seconds between reactions per account.; default `15`, min `0` |
-| `max_delay_seconds` | integer |  | Max seconds between reactions per account.; default `60`, min `0` |
+| `min_delay_seconds` | integer |  | Min seconds between reactions per account.; default `15`, min `1` |
+| `max_delay_seconds` | integer |  | Max seconds between reactions per account.; default `60`, min `1` |

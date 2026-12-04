@@ -22,7 +22,7 @@ Optional module tuning; extra module keys are accepted.
 | `work_mode` | `count` \| `time` |  | 'count' stops after max_messages sent (or cancel_task); 'time' stops after duration_minutes.; default `"count"` |
 | `max_messages` | integer |  | work_mode='count' limit; see max_messages_scope.; default `50`, min `1`, max `50000` |
 | `max_messages_scope` | `task` \| `per_account` |  | 'task' — max_messages for the whole task; 'per_account' — max_messages for EACH account (an account that sent its share stops, the task ends when all have).; default `"task"` |
-| `duration_minutes` | integer |  | Session length; applies only with work_mode='time'.; default `60`, min `1` |
+| `duration_minutes` | integer |  | Session length; applies only with work_mode='time'; 0 = until stopped.; default `60`, min `0` |
 | `reaction_mode` | `interval` \| `keywords` |  | 'interval' replies by reply_probability; 'keywords' needs a `keywords` list.; default `"interval"` |
 | `reply_probability` | number |  | Share of messages to reply to in reaction_mode='interval'.; default `1.0`, min `0`, max `1` |
 | `keywords` | string[] |  | Substrings to match against incoming messages when reaction_mode='keywords'. |

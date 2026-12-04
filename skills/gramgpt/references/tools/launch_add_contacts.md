@@ -13,7 +13,7 @@ Also takes the common launch options — `dry_run`, `skip_unavailable`, `queue_i
 
 ## config
 
-Module config. Same keys as launch_check_numbers: inter_delay_min / inter_delay_max, daily_limit_per_account (0 = unlimited).
+Module config. Knobs: inter_delay_min / inter_delay_max (seconds, default 9/15), daily_limit_per_account (default 100, 0 = unlimited).
 
 | field | type | | notes |
 |---|---|---|---|
