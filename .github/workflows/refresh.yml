@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -34,3 +35,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "reference: refresh from live API schema"
           git push
+      - name: issue for tools the skill doesn't mention
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # the reference is generated, SKILL.md "What to call" is hand-written: a new tool needs a row there
+          for f in skills/gramgpt/references/tools/*.md; do
+            t=$(basename "$f" .md); [ "$t" = README ] && continue
+            grep -q "\`$t\`" skills/gramgpt/SKILL.md skills/gramgpt/references/recipes.md && continue
+            title="skill: add $t to SKILL.md"
+            gh issue list --state all --search "in:title \"$title\"" --json number -q '.[0].number' | grep -q . && continue
+            gh issue create --title "$title" --body "New tool \`$t\` is in the live API but not in SKILL.md (What to call) or recipes.md. Reference: $f"
+          done
